@@ -1,5 +1,5 @@
 # ProxyHttpAgent
-A factory to create http proxy agent! Based on the tunnel module! To use a proxy through modules like http and https or node-fetch!
+A factory to create http proxy agent! Based on the https-proxy-agent module! To use a proxy through modules like http and https or node-fetch!
 
 It support https => (http, https) and http => (http, https). (proxy => server) ! Either the proxy is http and either it will go as a tunnel for http! Or a tunnel for https through the CONNECT method!
 Or the proxy will be https! And direct forwarding will go!
@@ -49,11 +49,11 @@ let agent: https.Agent = getProxyHttpAgent({
 ```
 ## Options
 
-In the core the options are the direct options of `http.Agent` and `https.Agent` and `tunnel module factories options`
+In the core the options are the direct options of `http.Agent`, `https.Agent` and `tls.connect`. They apply both to the connection to the proxy and to the TLS connection to the end server.
 
-Check the node-tunnel repo here
+Check the https-proxy-agent repo here
 
-https://github.com/koichik/node-tunnel/
+https://github.com/TooTallNate/proxy-agents/tree/main/packages/https-proxy-agent
 
 Plus our extra options:
 
@@ -122,7 +122,7 @@ let proxyUrl =
     `http://localhost:${proxyPort}`;
 
 let agent = getProxyHttpAgent({
-    proxy: proxyUrl, // proxy as url string! We can use an object (as tunnel module require too)
+    proxy: proxyUrl, // proxy as url string! We can use an object too
     rejectUnauthorized: false
 });
 

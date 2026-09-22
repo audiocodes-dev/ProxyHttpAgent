@@ -279,6 +279,33 @@ describe('Node fetch', () => {
             }
         });
     });
+
+    // Node >= 26 throws ERR_INVALID_ARG_VALUE when the TLS servername is an IP
+    // address (DEP0123), so an agent must not derive the servername from one.
+    describe('Https local test server reached by IP', () => {
+        test('Test if it works with an IP address as the end server host', async () => {
+            localApiHttpsServer.once('request', function (req, res) {
+                res.end(JSON.stringify(req.headers));
+            });
+
+            const agent = getProxyHttpAgent({
+                proxy: `http://localhost:${proxyPort}`,
+                rejectUnauthorized: false
+            });
+
+            await new Promise<void>((resolve, reject) => {
+                const req = https.get({
+                    host: '127.0.0.1',
+                    port: localApiHttpsServerPort,
+                    agent
+                }, (res) => {
+                    res.resume();
+                    res.on('end', resolve);
+                });
+                req.once('error', reject);
+            });
+        });
+    });
 });
 
 // TODO: add test for an https proxy too

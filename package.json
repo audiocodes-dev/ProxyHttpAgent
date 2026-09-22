@@ -1,6 +1,6 @@
 {
   "name": "@audc/proxy-http-agent",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "A factory to create http proxy agent! To create proxy tunneling! http and https (for both server and proxy)",
   "type": "module",
   "packageManager": "pnpm@12.5.1",
@@ -21,13 +21,12 @@
     "url": "git+https://github.com/audiocodes/ProxyHttpAgent.git"
   },
   "dependencies": {
-    "tunnel": "0.0.6"
+    "https-proxy-agent": "^7.0.6"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.5",
     "@types/node": "^24.13.6",
     "@types/node-fetch": "^2.6.13",
-    "@types/tunnel": "^0.0.7",
     "node-fetch": "^3.3.2",
     "oxlint": "^1.85.0",
     "proxy": "^4.1.0",
