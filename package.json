@@ -3,6 +3,7 @@
   "version": "2.0.2",
   "description": "A factory to create http proxy agent! To create proxy tunneling! http and https (for both server and proxy)",
   "type": "module",
+  "packageManager": "pnpm@12.5.1",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
