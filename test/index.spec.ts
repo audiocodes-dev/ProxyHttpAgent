@@ -90,7 +90,7 @@ afterAll(() => {
 describe('API checks', () => {
     test('Proxy option obligatory', () => {
         try {
-            let agent = getProxyHttpAgent({} as any);
+            getProxyHttpAgent({} as any);
             expect.fail('No error thrown');
         } catch (err) {
             expect((err as Error).message).toBe('Proxy not provided');
@@ -175,26 +175,22 @@ describe('Node fetch', () => {
                 endServerProtocol: 'http:'
             });
 
-            try {
-                console.log("Fetch ::::>")
-                const response = await fetch(`http://localhost:${localApiServerPort}`, {
-                    method: 'GET',
-                    agent
-                });
+            console.log("Fetch ::::>")
+            const response = await fetch(`http://localhost:${localApiServerPort}`, {
+                method: 'GET',
+                agent
+            });
 
-                console.log('response :::::::::////>')
+            console.log('response :::::::::////>')
 
-                if (response.status === 200) {
-                    const data = (await response.json()) as Res;
+            if (response.status === 200) {
+                const data = (await response.json()) as Res;
 
-                    if (data) {
-                        expect(data.host).toEqual(`localhost:${localApiServerPort}`);
-                    } else {
-                        throw new Error('No data from local server!');
-                    }
+                if (data) {
+                    expect(data.host).toEqual(`localhost:${localApiServerPort}`);
+                } else {
+                    throw new Error('No data from local server!');
                 }
-            } catch (err) {
-                throw err;
             }
         });
     });
@@ -262,28 +258,24 @@ describe('Node fetch', () => {
                 rejectUnauthorized: false
             });
 
-            try {
-                console.log(('fetch :::: :: :: :: :'))
-                const response = await fetch(`https://localhost:${localApiHttpsServerPort}`, {
-                    method: 'GET',
-                    agent
-                });
+            console.log(('fetch :::: :: :: :: :'))
+            const response = await fetch(`https://localhost:${localApiHttpsServerPort}`, {
+                method: 'GET',
+                agent
+            });
 
-                console.log('"response !!!!!!!!!!!!"')
+            console.log('"response !!!!!!!!!!!!"')
 
-                if (response.status === 200) {
-                    const data = (await response.json()) as Res;
+            if (response.status === 200) {
+                const data = (await response.json()) as Res;
 
-                    console.log(data)
+                console.log(data)
 
-                    if (data) {
-                        expect(data.host).toEqual(`localhost:${localApiHttpsServerPort}`);
-                    } else {
-                        throw new Error('No data from local server!');
-                    }
+                if (data) {
+                    expect(data.host).toEqual(`localhost:${localApiHttpsServerPort}`);
+                } else {
+                    throw new Error('No data from local server!');
                 }
-            } catch (err) {
-                throw err;
             }
         });
     });

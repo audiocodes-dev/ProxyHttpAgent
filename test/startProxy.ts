@@ -1,5 +1,5 @@
 const { ProxyServer } = require('./proxy.js');
 
-const proxyServer = new ProxyServer({
+new ProxyServer({
     port: 8123
 });

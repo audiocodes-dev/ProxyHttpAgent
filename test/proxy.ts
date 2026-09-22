@@ -91,7 +91,7 @@ function onConnection(clientToProxySocket: Socket) {
                 .split(':');
 
             serverAddress = d[0];
-            serverPort = parseInt(d[1]) || 443;
+            serverPort = parseInt(d[1]) || 443;
 
             console.log({
                 serverPort,
@@ -115,7 +115,7 @@ function onConnection(clientToProxySocket: Socket) {
     
                 serverAddress = serverAddressSplit[0];
     
-                serverPort = parseInt(serverAddressSplit[1] || '80');
+                serverPort = parseInt(serverAddressSplit[1] || '80');
     
                 console.log({
                     serverAddress,
@@ -130,7 +130,7 @@ function onConnection(clientToProxySocket: Socket) {
         const proxyToServerSocket = net.createConnection (
             {
                 host: serverAddress,
-                port: serverPort || 80
+                port: serverPort || 80
             },
             () => {
                 console.log('PROXY TO SERVER SET UP');

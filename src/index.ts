@@ -1,7 +1,6 @@
 import * as https from 'https';
 type HttpsAgent = https.Agent;
 import * as http from 'http';
-import * as url from 'url';
 type HttpAgent = http.Agent;
 import * as tunnel from 'tunnel';
 import { Spread } from './types/utils.js';
@@ -16,7 +15,7 @@ export type IOptions = Spread<
         Partial<https.AgentOptions> &
         IAgentOptions
         , {
-            proxy: IProxyOptions | IProxyHttpsOptions | string,
+            proxy: IProxyOptions | IProxyHttpsOptions | string,
             endServerProtocol?: 'http:' | 'https:'
         }
     >;
