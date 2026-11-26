@@ -18,7 +18,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/audiocodes/ProxyHttpAgent.git"
+    "url": "git+https://github.com/audiocodes-dev/ProxyHttpAgent.git"
   },
   "dependencies": {
     "https-proxy-agent": "^7.0.6"
